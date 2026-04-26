@@ -1,0 +1,208 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Nice Perfect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero {
+      height: 45vh;
+      min-height: 300px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: 72px;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('HGTV-Bright-White-Bathroom-Cococozy-1.jpeg');
+      background-size: cover;
+      background-position: center;
+    }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: rgba(15,14,12,0.65);
+    }
+    .page-hero-content {
+      position: relative; z-index: 2; text-align: center;
+    }
+    .page-hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300; color: var(--white); letter-spacing: 0.05em;
+    }
+    .breadcrumb {
+      font-size: 0.75rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 0.5rem;
+    }
+    .breadcrumb a { color: var(--gold-light); text-decoration: none; }
+
+    /* Success toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #25D366;
+      color: white;
+      padding: 1rem 2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      z-index: 999;
+      transition: transform 0.4s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <span class="logo-main">|&nbsp;NICE<span>PERFECT</span></span>
+      <span class="logo-sub">Tile Installation Specialists</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Us</a></li>
+      <li><a href="contact.html" class="nav-cta active">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1>Contact Us</h1>
+      <p class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; Contact Us</p>
+    </div>
+  </div>
+
+  <section class="contact-section">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title" style="color:white;">Let's Discuss<br>Your Project</h2>
+        <div class="divider" style="background:var(--gold-light);"></div>
+        <p>Ready to transform your space? Fill in the form and we'll get back to you with a free quote within 24 hours.</p>
+        <div class="contact-detail">
+          <span>📍</span>
+          <span>Harare, Zimbabwe</span>
+        </div>
+        <div class="contact-detail">
+          <span>📞</span>
+          <span>+263 776 019 330</span>
+        </div>
+        <div class="contact-detail">
+          <span>✉️</span>
+          <span>niceperfect@gmail.com</span>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn">📘</a>
+          <a href="https://wa.me/263776019330" target="_blank" class="social-btn">💬</a>
+          <a href="#" class="social-btn">📸</a>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+263 XXX XXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select id="service">
+            <option value="">Select a service...</option>
+            <option>Bathroom Tiling</option>
+            <option>Kitchen Tiling</option>
+            <option>Floor Tiling</option>
+            <option>Wall Tiling</option>
+            <option>Commercial Tiling</option>
+            <option>Tile Repairs</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="message" placeholder="Tell us about your project..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="sendToWhatsApp()" style="width:100%; padding:1rem; font-size:0.85rem; letter-spacing:0.15em;">
+          Send via WhatsApp →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Nice Perfect. All rights reserved.</p>
+    <p>Professional Tile Installation · Harare, Zimbabwe</p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">✅ Opening WhatsApp...</div>
+
+  <script src="script.js" defer></script>
+  <script>
+    function sendToWhatsApp() {
+      const name    = document.getElementById('name').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Basic validation
+      if (!name || !phone || !service) {
+        alert('Please fill in your Name, Phone Number and Service before sending.');
+        return;
+      }
+
+      // Build the WhatsApp message
+      const text =
+        `Hello Nice Perfect! 👋\n\n` +
+        `*New Enquiry from Website*\n` +
+        `━━━━━━━━━━━━━━━━\n` +
+        `👤 *Name:* ${name}\n` +
+        `📞 *Phone:* ${phone}\n` +
+        `${email ? `✉️ *Email:* ${email}\n` : ''}` +
+        `🔧 *Service:* ${service}\n` +
+        `${message ? `💬 *Message:* ${message}\n` : ''}` +
+        `━━━━━━━━━━━━━━━━\n` +
+        `Sent from niceperfect.com`;
+
+      const encoded = encodeURIComponent(text);
+      const waURL = `https://wa.me/263776019330?text=${encoded}`;
+
+      // Show toast
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+
+      // Open WhatsApp
+      window.open(waURL, '_blank');
+    }
+  </script>
+</body>
+</html>
